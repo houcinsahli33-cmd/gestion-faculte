@@ -1,0 +1,5 @@
+@extends('modele.admin')
+@section('title', 'Refuser une inscription')
+@section('content')
+<div class="fa-heading"><div><span class="fa-kicker">ESPACE ADMINISTRATEUR</span><h1>Refuser une inscription</h1><p>Confirmez le refus de cette demande.</p></div><div class="fa-actions"><a class="fa-btn fa-secondary" href="{{ route('toValidate') }}">← Retour à la liste</a></div></div><section class="fa-panel fa-form-panel"><h2>Refuser une inscription</h2><div class="fa-alert fa-error">Cette action supprime définitivement cet élément et ses associations.</div><form method="POST" action="{{ route('rejectUser',['id'=>$user->id]) }}">@csrf<div class="fa-fields"><div class="fa-field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" type="text" value="{{ $user->nom }}" required readonly maxlength="40" autocomplete="off"></div></div><div class="fa-form-actions"><a class="fa-btn fa-secondary" href="{{ route('toValidate') }}">Annuler</a><button class="fa-btn fa-danger" type="submit">Refuser la demande</button></div></form></section>
+@endsection

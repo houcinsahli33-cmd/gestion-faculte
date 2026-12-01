@@ -1,0 +1,64 @@
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(40) NOT NULL,
+    prenom VARCHAR(40) NOT NULL,
+    login VARCHAR(30) NOT NULL UNIQUE,
+    mdp VARCHAR(255) NOT NULL,
+    type VARCHAR(12) NOT NULL DEFAULT 'user',
+    remember_token VARCHAR(100) NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS etudiants (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(40) NOT NULL,
+    prenom VARCHAR(40) NOT NULL,
+    noet VARCHAR(15) NOT NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS cours (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    intitule VARCHAR(50) NOT NULL,
+    created_at TIMESTAMP NULL,
+    updated_at TIMESTAMP NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS seances (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    cours_id BIGINT UNSIGNED NOT NULL,
+    date_debut DATETIME NOT NULL,
+    date_fin DATETIME NOT NULL,
+    FOREIGN KEY (cours_id)
+        REFERENCES cours(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS cours_users (
+    cours_id BIGINT UNSIGNED NOT NULL,
+    user_id BIGINT UNSIGNED NOT NULL,
+    PRIMARY KEY (cours_id, user_id),
+    FOREIGN KEY (cours_id)
+        REFERENCES cours(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id)
+        REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS cours_etudiants (
+    cours_id BIGINT UNSIGNED NOT NULL,
+    etudiant_id BIGINT UNSIGNED NOT NULL,
+    PRIMARY KEY (cours_id, etudiant_id),
+    FOREIGN KEY (cours_id)
+        REFERENCES cours(id) ON DELETE CASCADE,
+    FOREIGN KEY (etudiant_id)
+        REFERENCES etudiants(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS presences (
+    etudiant_id BIGINT UNSIGNED NOT NULL,
+    seance_id BIGINT UNSIGNED NOT NULL,
+    PRIMARY KEY (etudiant_id, seance_id),
+    FOREIGN KEY (etudiant_id)
+        REFERENCES etudiants(id) ON DELETE CASCADE,
+    FOREIGN KEY (seance_id)
+        REFERENCES seances(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

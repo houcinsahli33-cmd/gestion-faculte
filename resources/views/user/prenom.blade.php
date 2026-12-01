@@ -1,0 +1,6 @@
+@extends(auth()->user()->isAdmin() ? 'modele.admin' : (auth()->user()->isGestionnaire() ? 'modele.gestionnaire' : 'modele.enseignant'))
+@section('title','Modifier mon prénom')
+@section('content')
+
+<div class="fa-shared"><div class="fa-heading"><div><span class="fa-kicker">MON COMPTE</span><h1>Modifier mon prénom</h1><p>Mettez à jour vos informations de connexion ou de profil.</p></div><div class="fa-actions"></div></div><section class="fa-panel fa-form-panel"><form method="POST" action="{{ route('editPrenom',['id'=>$id]) }}">@csrf<div class="fa-fields"><div class="fa-field"><label for="f-prenom">Prénom actuel</label><input id="f-prenom" name="prenom" type="text" value="{{ auth()->user()->prenom }}" required readonly maxlength="40" autocomplete="off"></div><div class="fa-field"><label for="f-newprenom">Nouveau prénom</label><input id="f-newprenom" name="newprenom" type="text" required maxlength="30" autocomplete="off"></div></div><div class="fa-form-actions"><button type="submit" name="Cancel" formnovalidate class="fa-btn fa-secondary">Annuler</button><button type="submit" name="Edit" class="fa-btn fa-primary">Enregistrer</button></div></form></section></div>
+@endsection
